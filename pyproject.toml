@@ -7,3 +7,56 @@ requires-python = ">=3.13"
 dependencies = [
     "pygame==2.6.1",
 ]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.15.17",
+]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 88
+
+[tool.ruff.lint]
+select = [
+    # Core correctness
+    "F",      # Pyflakes (real bugs)
+    "E", "W",  # style issues
+
+    # Imports
+    "I",      # isort
+
+    # Modern Python upgrades
+    "UP",     # pyupgrade (important for 3.13)
+
+    # Bug prevention
+    "B",      # bugbear
+
+    # Code quality improvements
+    "C4",     # better comprehensions
+    "SIM",    # simplifications
+    "RET",    # return patterns
+    "PIE",    # small improvements
+    "ARG",    # unused arguments
+    "PTH",    # pathlib encouragement
+
+    # Ruff-native rules (high value)
+    "RUF",
+]
+
+ignore = [
+    "E501",   # let formatter handle line length
+    "RET504", # sometimes overly opinionated
+]
+
+fixable = ["ALL"]
+
+[tool.ruff.lint.isort]
+combine-as-imports = true
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+docstring-code-format = true
+docstring-code-line-length = 88
